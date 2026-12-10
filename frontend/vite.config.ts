@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
+  base: mode === 'static' ? process.env.PAGES_BASE_PATH || '/' : '/',
   plugins: [react(), tailwindcss()],
   build: {
     // The static build (browser engine, ADR 0009) goes to its own folder, so both builds can coexist.

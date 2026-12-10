@@ -4,7 +4,7 @@ import { Segmented, Spinner } from './components/ui'
 import { useMigratePendingDraft } from './hooks'
 import { EngineProgress } from './components/EngineProgress'
 import { saveProjectFile } from './lib/projectFile'
-import { navigate } from './router'
+import { FAVICON_PATH, HOME_PATH, navigate } from './router'
 import type { MessageKey } from './i18n/messages'
 import { useT } from './i18n/useT'
 import { DataPage } from './pages/DataPage'
@@ -50,14 +50,14 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-4">
           <a
-            href="/"
+            href={HOME_PATH}
             onClick={(e) => {
               e.preventDefault()
-              navigate('/')
+              navigate(HOME_PATH)
             }}
             className="flex items-center gap-2.5"
           >
-            <img src="/favicon.svg" alt="" className="size-7" />
+            <img src={FAVICON_PATH} alt="" className="size-7" />
             <div className="leading-tight">
               <div className="text-sm font-semibold text-slate-900">{t('app.title')}</div>
               <div className="text-xs text-slate-500">{t('app.subtitle')}</div>

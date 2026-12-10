@@ -3,7 +3,9 @@ import { useSyncExternalStore } from 'react'
 
 export type Route = 'home' | 'app'
 
-export const APP_PATH = '/app'
+export const HOME_PATH = import.meta.env.BASE_URL
+export const APP_PATH = `${HOME_PATH}app`
+export const FAVICON_PATH = `${HOME_PATH}favicon.svg`
 
 export const routeOf = (path: string): Route => (path === APP_PATH || path.startsWith(`${APP_PATH}/`) ? 'app' : 'home')
 

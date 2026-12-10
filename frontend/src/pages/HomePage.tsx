@@ -24,7 +24,7 @@ import { Spinner } from '../components/ui'
 import type { MessageKey } from '../i18n/messages'
 import { useT } from '../i18n/useT'
 import { ENGINE } from '../engine'
-import { APP_PATH, navigate } from '../router'
+import { APP_PATH, FAVICON_PATH, HOME_PATH, navigate } from '../router'
 import { useStore } from '../store'
 
 const EXAMPLE_TEMPLATE = 'amazon-us-product-selection'
@@ -97,8 +97,8 @@ export function HomePage() {
     <div className="min-h-screen bg-white">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
-          <a href="/" className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-7" />
+          <a href={HOME_PATH} className="flex items-center gap-2.5">
+            <img src={FAVICON_PATH} alt="" className="size-7" />
             <span className="text-sm font-semibold text-slate-900">{t('app.title')}</span>
           </a>
           <nav className="flex items-center gap-5">
